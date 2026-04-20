@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Study Planner</title>
+<link rel="stylesheet" href="style1.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- AUTH -->
+<div id="authContainer" class="auth-box">
+  <h2 id="authTitle">Login</h2>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="handleAuth()">Login</button>
+  <p onclick="toggleAuth()" id="toggleText">Don't have an account? Sign Up</p>
+</div>
+
+<!-- APP -->
+<div id="appContainer" style="display:none;">
+  
+<header>
+  <h1>📘 Study Planner</h1>
+  <div>
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="input-box">
+  <input id="subject" placeholder="Subject">
+  <input id="task" placeholder="Task">
+  <input type="date" id="date">
+  <select id="priority">
+    <option>High</option>
+    <option>Medium</option>
+    <option>Low</option>
+  </select>
+  <button onclick="addTask()">Add</button>
+</div>
+
+<div class="controls">
+  <input id="search" placeholder="Search..." onkeyup="displayTasks()">
+  <select id="filter" onchange="displayTasks()">
+    <option value="all">All</option>
+    <option value="completed">Completed</option>
+    <option value="pending">Pending</option>
+  </select>
+</div>
+
+<div class="progress-circle">
+  <span id="progressText">0%</span>
+</div>
+
+<h2>📅 Calendar</h2>
+<div class="calendar">
+  <div class="calendar-header">
+    <button onclick="changeMonth(-1)">⬅️</button>
+    <h3 id="monthYear"></h3>
+    <button onclick="changeMonth(1)">➡️</button>
+  </div>
+  <div id="calendarDays" class="calendar-days"></div>
+</div>
+
+<ul id="taskList"></ul>
+
+<h2>📊 Analytics</h2>
+<div class="charts">
+  <canvas id="taskChart"></canvas>
+  <canvas id="priorityChart"></canvas>
+</div>
+
+</div>
+
+<script src="script1.js"></script>
+</body>
+</html>
